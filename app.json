@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "WorkoutPlanner",
+    "slug": "WorkoutPlanner",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "plugins": [
+      "expo-splash-screen"
+    ]
+  }
+}
