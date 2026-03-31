@@ -8,6 +8,7 @@ export const MUSCLES = [
   { id: 'arms_back', label: 'หลังแขน', color: '#8E9AAF' },
   { id: 'legs', label: 'ขา', color: '#2A9D8F' },
   { id: 'abs', label: 'หน้าท้อง', color: '#F4A261' },
+  { id: 'shoulders', label: 'ไหล่', color: '#8B5CF6' },
 ];
 
 export const EXERCISES = {
@@ -50,6 +51,15 @@ export const EXERCISES = {
     { id: 'as3', title: 'Plank Knee To Elbow', sets: 3, reps: 60, muscleDetail: 'แกนกลางลำตัว', gif: require('../../assets/images/gifs/PLANK-KNEE-TO-ELBOW.gif') },
     { id: 'as4', title: 'Bicycle Crunch', sets: 3, reps: 20, muscleDetail: 'ท้องด้านข้าง', gif: require('../../assets/images/gifs/Bicycle-Crunch.gif') },
     { id: 'as5', title: 'Half Wipers', sets: 3, reps: 30, muscleDetail: 'ท้องโดยรวม', gif: require('../../assets/images/gifs/Half-Wipers.gif') },
+  ],
+  shoulders: [
+    { id: 's1', title: 'Arnold Press', sets: 4, reps: 10, muscleDetail: 'ไหล่ส่วนหน้าและไหล่ข้าง', gif: require('../../assets/images/gifs/Arnold-Press.gif') },
+    { id: 's2', title: 'Seated Rear Lateral Dumbbell Raise', sets: 4, reps: 12, muscleDetail: 'ไหล่ส่วนหลัง', gif: require('../../assets/images/gifs/Seated-Rear-Lateral-Dumbbell-Raise.gif') },
+    { id: 's3', title: 'Standing Dumbbell Overhead Press', sets: 4, reps: 10, muscleDetail: 'ไหล่ส่วนหน้า', gif: require('../../assets/images/gifs/Standing-Dumbbell-Overhead-Press.gif') },
+    { id: 's4', title: 'Dumbbell Lateral Raise', sets: 4, reps: 12, muscleDetail: 'ไหล่ส่วนข้าง', gif: require('../../assets/images/gifs/Dumbbell-Lateral-Raise.gif') },
+    { id: 's5', title: 'Two-Arm Dumbbell Front Raise', sets: 4, reps: 12, muscleDetail: 'ไหล่ส่วนหน้า', gif: require('../../assets/images/gifs/Two-Arm-Dumbbell-Front-Raise.gif') },
+    { id: 's6', title: 'Alternating Dumbbell Front Raise', sets: 4, reps: 12, muscleDetail: 'ไหล่ส่วนหน้า', gif: require('../../assets/images/gifs/Alternating-Dumbbell-Front-Raise.gif') },
+    { id: 's7', title: 'Dumbbell 4-Ways Lateral Raise', sets: 3, reps: 10, muscleDetail: 'ไหล่รวมทุกส่วน', gif: require('../../assets/images/gifs/Dumbbell-4-Ways-Lateral-Raise.gif') },
   ],
 };
 

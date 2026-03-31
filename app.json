@@ -14,7 +14,8 @@
       }
     },
     "plugins": [
-      "expo-splash-screen"
+      "expo-splash-screen",
+      "expo-router"
     ]
   }
 }

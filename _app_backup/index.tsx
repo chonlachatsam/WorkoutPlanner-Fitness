@@ -1,6 +1,8 @@
 import { createStackNavigator } from '@react-navigation/stack';
+import React from 'react';
 import 'react-native-gesture-handler';
 
+import ChatTrainerScreen from '../src/screens/ChatTrainerScreen';
 import ExerciseDetailScreen from '../src/screens/ExerciseDetailScreen';
 import ExercisePickerScreen from '../src/screens/ExercisePickerScreen';
 import HomeScreen from '../src/screens/HomeScreen';
@@ -18,6 +20,7 @@ export default function App() {
       initialRouteName="Login"
       screenOptions={{ headerShown: false }}
     >
+      {/* ลงทะเบียนหน้าจอทั้งหมดในระบบ Navigation */}
       <Stack.Screen name="Login"          component={LoginScreen} />
       <Stack.Screen name="Home"           component={HomeScreen} />
       <Stack.Screen name="ExerciseDetail" component={ExerciseDetailScreen} />
@@ -26,6 +29,9 @@ export default function App() {
       <Stack.Screen name="ExercisePicker" component={ExercisePickerScreen} />
       <Stack.Screen name="WorkoutSession" component={WorkoutSessionScreen} />
       <Stack.Screen name="Profile"        component={ProfileScreen} />
+      
+      {/* หน้าจอ AI Trainer ที่เราเพิ่มเข้าไปใหม่ */}
+      <Stack.Screen name="ChatTrainer"    component={ChatTrainerScreen} />
     </Stack.Navigator>
   );
 }
