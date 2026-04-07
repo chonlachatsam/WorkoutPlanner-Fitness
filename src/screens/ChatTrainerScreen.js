@@ -5,7 +5,7 @@ import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, SafeAr
 import { Bubble, Composer, GiftedChat, InputToolbar, Send } from 'react-native-gifted-chat';
 import { useApp } from '../context/AppContext';
 
-const API_KEY = "AIzaSyAeuh2dK4sboXXVCYpm5A9zy7QCM8JcmCM";
+const API_KEY = "AIzaSyDNyQsVYfFdHYloi5A993jNkv-QHCliAJw";
 
 // ท่าทั้งหมดในแอพ ส่งให้ AI เลือก
 const ALL_EXERCISES = {

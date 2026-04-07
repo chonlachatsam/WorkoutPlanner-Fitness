@@ -1,5 +1,5 @@
 export async function askGemini(prompt, userContext, exerciseData) {
-  const API_KEY = "AIzaSyAeuh2dK4sboXXVCYpm5A9zy7QCM8JcmCM";
+  const API_KEY = "AIzaSyDNyQsVYfFdHYloi5A993jNkv-QHCliAJw";
   const URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`;
 
   try {
