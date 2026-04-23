@@ -1,6 +1,8 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { signOut } from "firebase/auth"; // นำเข้า signOut
 import React, { useState } from 'react';
 import {
+  Alert,
   KeyboardAvoidingView,
   Platform,
   SafeAreaView,
@@ -13,6 +15,7 @@ import {
   View
 } from 'react-native';
 import { useApp } from '../context/AppContext';
+import { auth } from '../firebaseConfig'; // นำเข้า auth config
 
 export default function ProfileScreen({ navigation }) {
   const { currentWeek, userData, setUserData } = useApp();
@@ -27,12 +30,35 @@ export default function ProfileScreen({ navigation }) {
   const [notifEnabled, setNotifEnabled] = useState(true);
   const [soundEnabled, setSoundEnabled] = useState(false);
 
+  // ฟังก์ชันออกจากระบบ
+  const handleLogout = () => {
+    Alert.alert(
+      "ยืนยันการออกจากระบบ",
+      "คุณต้องการออกจากระบบใช่หรือไม่?",
+      [
+        { text: "ยกเลิก", style: "cancel" },
+        { 
+          text: "ยืนยัน", 
+          onPress: () => {
+            signOut(auth)
+              .then(() => {
+                navigation.replace('Login'); // กลับไปหน้า Login
+              })
+              .catch((error) => {
+                Alert.alert("ผิดพลาด", "ไม่สามารถออกจากระบบได้");
+              });
+          },
+          style: "destructive"
+        }
+      ]
+    );
+  };
+
   const handleSave = () => {
     setUserData({ name, age, weight, height, goal });
     setIsEditing(false);
   };
 
-  // คำนวณ BMI
   const bmi = weight && height
     ? (parseFloat(weight) / Math.pow(parseFloat(height) / 100, 2)).toFixed(1)
     : null;
@@ -75,7 +101,6 @@ export default function ProfileScreen({ navigation }) {
             )}
             <Text style={styles.userSub}>สมาชิกสัปดาห์ที่ {currentWeek}</Text>
 
-            {/* BMI Badge */}
             {bmi && (
               <View style={[styles.bmiBadge, { borderColor: bmiStatus.color }]}>
                 <Text style={styles.bmiLabel}>BMI</Text>
@@ -161,7 +186,8 @@ export default function ProfileScreen({ navigation }) {
             </View>
           </View>
 
-          <TouchableOpacity style={styles.logoutBtn}>
+          {/* ปุ่มออกจากระบบที่ใช้งานได้แล้ว */}
+          <TouchableOpacity style={styles.logoutBtn} onPress={handleLogout}>
             <Text style={styles.logoutText}>ออกจากระบบ</Text>
           </TouchableOpacity>
 
@@ -212,7 +238,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1, borderBottomColor: '#E63946', minWidth: 150, textAlign: 'center'
   },
   userSub: { color: '#5a7090', fontSize: 14, marginTop: 5 },
-
   bmiBadge: {
     marginTop: 15, paddingHorizontal: 20, paddingVertical: 10,
     borderRadius: 20, borderWidth: 1.5, alignItems: 'center',
@@ -221,12 +246,10 @@ const styles = StyleSheet.create({
   bmiLabel: { color: '#5a7090', fontSize: 13, fontWeight: '700' },
   bmiValue: { fontSize: 20, fontWeight: '800' },
   bmiStatus: { fontSize: 13, fontWeight: '600' },
-
   section: { paddingHorizontal: 20, marginBottom: 25 },
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
   sectionTitle: { color: '#5a7090', fontSize: 13, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1 },
   editBtnText: { color: '#E63946', fontWeight: '700', fontSize: 14 },
-
   infoCard: { backgroundColor: '#1A2535', borderRadius: 20, paddingHorizontal: 15 },
   infoRow: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
@@ -236,7 +259,6 @@ const styles = StyleSheet.create({
   inputWithUnit: { flexDirection: 'row', alignItems: 'center', flex: 1, justifyContent: 'flex-end' },
   infoValue: { color: '#fff', fontSize: 14, textAlign: 'right', marginLeft: 20 },
   unitText: { color: '#5a7090', fontSize: 13, marginLeft: 5 },
-
   goalCard: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   goalBtn: {
     paddingHorizontal: 16, paddingVertical: 10, borderRadius: 20,
@@ -245,21 +267,18 @@ const styles = StyleSheet.create({
   goalBtnActive: { backgroundColor: 'rgba(230,57,70,0.15)', borderColor: '#E63946' },
   goalBtnText: { color: '#5a7090', fontSize: 13, fontWeight: '600' },
   goalBtnTextActive: { color: '#E63946' },
-
   switchRow: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
     paddingVertical: 15, borderBottomWidth: 1, borderBottomColor: '#2a3a4a'
   },
   switchLabel: { color: '#fff', fontSize: 15, fontWeight: '600' },
   switchSub: { color: '#5a7090', fontSize: 12, marginTop: 2 },
-
   logoutBtn: {
     marginHorizontal: 20, marginTop: 10, padding: 18, borderRadius: 20,
     backgroundColor: 'rgba(230, 57, 70, 0.1)', alignItems: 'center',
     borderWidth: 1, borderColor: 'rgba(230, 57, 70, 0.2)'
   },
   logoutText: { color: '#E63946', fontWeight: '800', fontSize: 16 },
-
   bnav: {
     flexDirection: 'row', height: 85, borderTopWidth: 1, borderTopColor: '#1A2535',
     justifyContent: 'space-around', alignItems: 'center',

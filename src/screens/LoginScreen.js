@@ -1,9 +1,27 @@
+import { Ionicons } from '@expo/vector-icons';
+import { signInWithEmailAndPassword } from "firebase/auth";
 import React, { useState } from 'react';
-import { SafeAreaView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, SafeAreaView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { auth } from '../firebaseConfig';
 
 export default function LoginScreen({ navigation }) {
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState(''); 
+  const [secureText, setSecureText] = useState(true); 
+
+  const handleLogin = () => {
+    if (email === '' || password === '') {
+      Alert.alert("แจ้งเตือน", "กรุณากรอกอีเมลและรหัสผ่านครับ");
+      return;
+    }
+    signInWithEmailAndPassword(auth, email, password)
+      .then(() => {
+        navigation.replace('Home');
+      })
+      .catch((error) => {
+        Alert.alert("เข้าสู่ระบบไม่สำเร็จ", "อีเมลหรือรหัสผ่านไม่ถูกต้องครับ");
+      });
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -26,25 +44,33 @@ export default function LoginScreen({ navigation }) {
         />
 
         <Text style={styles.label}>รหัสผ่าน</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="••••••••"
-          placeholderTextColor="#5a7090"
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
-        />
+        <View style={styles.passwordContainer}>
+          <TextInput
+            style={[styles.input, { flex: 1, marginBottom: 0 }]} 
+            placeholder="••••••••"
+            placeholderTextColor="#5a7090"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry={secureText} 
+          />
+          <TouchableOpacity 
+            onPress={() => setSecureText(!secureText)} 
+            style={styles.eyeIcon}
+          >
+            <Ionicons name={secureText ? "eye-off-outline" : "eye-outline"} size={20} color="#5a7090" />
+          </TouchableOpacity>
+        </View>
 
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => Alert.alert("แจ้งเตือน", "กรุณาติดต่อผู้ดูแลระบบเพื่อรีเซ็ตรหัสผ่าน")}>
           <Text style={styles.forgot}>ลืมรหัสผ่าน?</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.btnLogin} onPress={() => navigation.replace('Home')}>
+        <TouchableOpacity style={styles.btnLogin} onPress={handleLogin}>
           <Text style={styles.btnLoginText}>เข้าสู่ระบบ</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.btnRegister} onPress={() => navigation.replace('Home')}>
-          <Text style={styles.btnRegisterText}>สร้างบัญชี</Text>
+        <TouchableOpacity style={styles.btnRegister} onPress={() => navigation.navigate('Register')}>
+          <Text style={styles.btnRegisterText}>สร้างบัญชีใหม่</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
@@ -60,6 +86,15 @@ const styles = StyleSheet.create({
   subtitle: { fontSize: 13, color: '#5a7090', marginBottom: 32 },
   label: { fontSize: 12, color: '#5a7090', marginBottom: 6, alignSelf: 'flex-start' },
   input: { backgroundColor: '#1A2535', borderRadius: 12, padding: 14, color: '#fff', fontSize: 14, marginBottom: 14, width: '100%' },
+  passwordContainer: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    backgroundColor: '#1A2535', 
+    borderRadius: 12, 
+    width: '100%',
+    marginBottom: 14,
+  },
+  eyeIcon: { paddingHorizontal: 15 },
   forgot: { color: '#E63946', fontSize: 12, textAlign: 'right', marginBottom: 20, alignSelf: 'flex-end' },
   btnLogin: { backgroundColor: '#E63946', borderRadius: 25, paddingVertical: 14, alignItems: 'center', marginBottom: 12, width: '100%' },
   btnLoginText: { color: '#fff', fontSize: 15, fontWeight: '700' },

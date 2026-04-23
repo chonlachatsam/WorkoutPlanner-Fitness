@@ -5,7 +5,7 @@ import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, SafeAr
 import { Bubble, Composer, GiftedChat, InputToolbar, Send } from 'react-native-gifted-chat';
 import { useApp } from '../context/AppContext';
 
-const API_KEY = "AIzaSyDNyQsVYfFdHYloi5A993jNkv-QHCliAJw";
+const API_KEY = "AIzaSyDfP9kT86AC50X9SOrbIFiH6u0D6X2m2Ek";
 
 // ท่าทั้งหมดในแอพ ส่งให้ AI เลือก
 const ALL_EXERCISES = {
@@ -223,8 +223,8 @@ export default function ChatTrainerScreen({ navigation }) {
 
   const handleImagePicker = () => {
     Alert.alert("วิเคราะห์รูปร่าง", "เลือกวิธีส่งรูปครับ", [
-      { text: "ถ่ายรูป 📷", onPress: () => pickImage('camera') },
-      { text: "เลือกจากคลัง 🖼️", onPress: () => pickImage('gallery') },
+      { text: "ถ่ายรูป", onPress: () => pickImage('camera') },
+      { text: "เลือกจากคลัง", onPress: () => pickImage('gallery') },
       { text: "ยกเลิก", style: "cancel" }
     ]);
   };
